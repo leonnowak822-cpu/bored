@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <meta name="description" content="A clean, responsive random-question experience.">
+  <title>Curio — One question at a time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Curio home">
+        <span class="brand-mark">c.</span><span>curio</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="quiz">Questions</button>
+        <button class="nav-link" data-view="about">How it works</button>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-button" id="theme-toggle" aria-label="Switch color theme" title="Toggle dark mode">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+        <button class="button button-quiet" id="open-auth">Sign in</button>
+        <div class="avatar" id="user-avatar" aria-label="Guest account">G</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="view active" id="quiz-view">
+        <div class="intro">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A LITTLE CURIOSITY GOES A LONG WAY</p>
+          <h1>One question.<br><span>Then another.</span></h1>
+          <p class="intro-copy">A fresh question every time. Take your time, trust your instincts, and see where curiosity takes you.</p>
+        </div>
+
+        <section class="quiz-card" aria-labelledby="question-text">
+          <div class="quiz-meta">
+            <span class="category-pill" id="category-label">GENERAL KNOWLEDGE</span>
+            <span class="question-count" id="question-count">Question 1</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="question-area" id="question-area">
+            <p class="question-kicker" id="question-kicker">TAKE A MOMENT</p>
+            <h2 id="question-text">Loading your first question…</h2>
+            <p class="question-hint">There’s no rush. Choose the answer that feels right.</p>
+            <div class="answer-grid" id="answer-grid"></div>
+            <div class="feedback" id="feedback" aria-live="polite" hidden></div>
+          </div>
+          <div class="card-footer">
+            <button class="text-button" id="skip-button">Skip for now <span aria-hidden="true">→</span></button>
+            <button class="button button-primary" id="next-button" disabled>Next question <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <div class="below-card">
+          <div class="mini-stat"><span class="stat-icon">✳</span><span><strong id="answered-count">0</strong> answered</span></div>
+          <span class="dot-separator">·</span>
+          <div class="mini-stat"><span class="stat-icon">↗</span><span><strong id="streak-count">0</strong> correct</span></div>
+          <button class="restart-link" id="restart-button">Start a fresh round</button>
+        </div>
+      </section>
+
+      <section class="view" id="about-view">
+        <div class="about-card">
+          <p class="eyebrow">THE IDEA</p>
+          <h2>Make room for<br><span>better questions.</span></h2>
+          <p>Curio serves one question at a time from a mixed collection of topics. Questions are shuffled, and the app avoids repeats until the current round has been used up.</p>
+          <div class="about-points">
+            <div><span>01</span><section><strong>Stay curious</strong><p>Explore general knowledge, science, culture, nature and more.</p></section></div>
+            <div><span>02</span><section><strong>Keep your own pace</strong><p>Answer, skip, or move on whenever you like.</p></section></div>
+            <div><span>03</span><section><strong>Make it yours</strong><p>Switch themes and optionally sign in to personalize the experience.</p></section></div>
+          </div>
+          <button class="button button-primary" id="back-to-questions">Back to questions <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+    </main>
+    <footer><span>© 2025 Curio</span><span>Made for curious minds.</span></footer>
+  </div>
+
+  <div class="modal-backdrop" id="auth-modal" hidden>
+    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="modal-close icon-button" id="close-auth" aria-label="Close dialog">×</button>
+      <div class="auth-brand"><span class="brand-mark">c.</span></div>
+      <p class="eyebrow">YOUR CURIO SPACE</p>
+      <h2 id="auth-title">Welcome back.</h2>
+      <p class="auth-subtitle" id="auth-subtitle">Sign in to make this space yours.</p>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-mode="signin">Sign in</button>
+        <button class="auth-tab" data-auth-mode="register">Create account</button>
+      </div>
+      <form id="auth-form">
+        <label for="auth-name" id="name-label" hidden>Your name</label>
+        <input id="auth-name" name="name" autocomplete="name" placeholder="Your name" hidden>
+        <label for="auth-email">Email address</label>
+        <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="auth-password">Password</label>
+        <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="At least 6 characters" minlength="6" required>
+        <p class="form-message" id="auth-message" aria-live="polite"></p>
+        <button class="button button-primary auth-submit" type="submit" id="auth-submit">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="auth-note">Demo only: account details stay in this browser. No real authentication or server connection is used.</p>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
